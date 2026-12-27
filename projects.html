@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-XXXXXXX");
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Projects | Akkshat Shah</title>
+    <meta
+      name="description"
+      content="Selected software projects in databases, AI, retrieval-augmented generation and algorithms."
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "dark";
+      } catch (e) {}
+    </script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <header>
+      <a class="logo" href="index.html">Akkshat Shah</a>
+      <nav>
+        <a href="index.html">Home</a><a href="experience.html">Experience</a
+        ><a href="projects.html" aria-current="page">Projects</a
+        ><a href="shop.html">Buy a project</a><a href="contact.html">Contact</a>
+      </nav>
+      <button id="theme" class="btn small" type="button">Light mode</button>
+    </header>
+    <main>
+      <div class="page-heading">
+        <p class="eyebrow">Selected work</p>
+        <h1>Projects</h1>
+        <p>
+          Academic and team builds across databases, algorithms, software
+          engineering and prompt engineering.
+        </p>
+      </div>
+      <div class="row" role="group" aria-label="Filter by skill">
+        <button
+          class="btn small"
+          type="button"
+          data-filter="All"
+          aria-pressed="true"
+        >
+          All</button
+        ><button
+          class="btn small"
+          type="button"
+          data-filter="Python"
+          aria-pressed="false"
+        >
+          Python</button
+        ><button
+          class="btn small"
+          type="button"
+          data-filter="SQL"
+          aria-pressed="false"
+        >
+          SQL</button
+        ><button
+          class="btn small"
+          type="button"
+          data-filter="React"
+          aria-pressed="false"
+        >
+          React</button
+        ><button
+          class="btn small"
+          type="button"
+          data-filter="FastAPI"
+          aria-pressed="false"
+        >
+          FastAPI
+        </button>
+        <button
+          class="btn small"
+          type="button"
+          data-filter="RAG"
+          aria-pressed="false"
+        >
+          RAG
+        </button>
+      </div>
+      <div class="cards two">
+        <article
+          class="card"
+          data-cat="Python SQL"
+          data-name="Freelance Marketplace"
+        >
+          <div class="shot">
+            <img
+              class="project-preview"
+              src="assets/freelance-marketplace-dashboard.png"
+              alt="Freelance Marketplace dashboard showing project and bidding activity"
+              onerror="this.remove()"
+            />
+          </div>
+          <h2>Freelance Marketplace</h2>
+          <p>
+            A bidding platform whose database enforces its own business rules.
+          </p>
+          <ul class="tags">
+            <li>Oracle SQL</li>
+            <li>PL/SQL</li>
+            <li>Python</li>
+            <li>Flask</li>
+          </ul>
+          <p class="detail" id="d1" hidden>
+            7 tables, 9 triggers, 8 stored procedures and 3 functions. Blocks
+            invalid bids, overpayments and duplicates across 500+ simulated
+            transactions. Team of 4.
+          </p>
+          <div class="row">
+            <button
+              class="btn small primary"
+              type="button"
+              data-details="d1"
+              aria-expanded="false"
+            >
+              View details
+            </button>
+            <a
+              class="btn small"
+              href="https://github.com/Akkshat-tech/Freelance_Marketplace"
+              target="_blank"
+              rel="noopener"
+              data-ev="github_click"
+              data-location="project_card"
+              data-project="Freelance Marketplace"
+              >GitHub</a
+            >
+            <button
+              class="btn small"
+              type="button"
+              data-demo=""
+              data-project="Freelance Marketplace"
+            >
+              Live demo
+            </button>
+          </div>
+        </article>
+        <article
+          class="card"
+          data-cat="Python FastAPI"
+          data-name="CareerBridge Platform"
+        >
+          <div class="shot">
+            <img
+              class="project-preview"
+              src="assets/careerbridge-homepage.png"
+              alt="CareerBridge homepage showing its career intelligence dashboard and platform features"
+              onerror="this.remove()"
+            />
+          </div>
+          <h2>CareerBridge Platform</h2>
+          <p>
+            A career platform for assessments, internships and candidate
+            readiness.
+          </p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>SQLAlchemy</li>
+            <li>JWT</li>
+          </ul>
+          <p class="detail" id="d2" hidden>
+            Includes assessments, interview sessions, internship applications,
+            readiness scoring and role-based administration.
+          </p>
+          <div class="row">
+            <button
+              class="btn small primary"
+              type="button"
+              data-details="d2"
+              aria-expanded="false"
+            >
+              View details
+            </button>
+            <a
+              class="btn small"
+              href="https://github.com/Akkshat-tech"
+              target="_blank"
+              rel="noopener"
+              data-ev="github_click"
+              data-location="project_card"
+              data-project="CareerBridge Platform"
+              >GitHub</a
+            >
+            <button
+              class="btn small"
+              type="button"
+              data-demo=""
+              data-project="CareerBridge Platform"
+            >
+              Live demo
+            </button>
+          </div>
+        </article>
+        <article
+          class="card"
+          data-cat="Python"
+          data-name="Planetary Exploration Rover"
+        >
+          <div class="shot">
+            <img
+              class="project-preview"
+              src="assets/planetary-rover-simulation.png"
+              alt="Planetary rover pathfinding simulation across varied terrain"
+              onerror="this.remove()"
+            />
+          </div>
+          <h2>Planetary Exploration Rover</h2>
+          <p>A* path planning across a 30×30 terrain grid.</p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>A* search</li>
+            <li>Heuristics</li>
+          </ul>
+          <p class="detail" id="d3" hidden>
+            Compared multiple heuristics over varied terrain costs, with
+            battery-aware navigation. Team of 2.
+          </p>
+          <div class="row">
+            <button
+              class="btn small primary"
+              type="button"
+              data-details="d3"
+              aria-expanded="false"
+            >
+              View details
+            </button>
+            <a
+              class="btn small"
+              href="https://github.com/Akkshat-tech/Planetary-Exploration-Rover-Using-A-Search"
+              target="_blank"
+              rel="noopener"
+              data-ev="github_click"
+              data-location="project_card"
+              data-project="Planetary Exploration Rover"
+              >GitHub</a
+            >
+            <button
+              class="btn small"
+              type="button"
+              data-demo=""
+              data-project="Planetary Exploration Rover"
+            >
+              Live demo
+            </button>
+          </div>
+        </article>
+        <article
+          class="card"
+          data-cat="Python RAG"
+          data-name="Inquiry-Based Commerce Mentor"
+        >
+          <div class="shot">
+            <img
+              class="project-preview"
+              src="assets/commerce-mentor.png"
+              alt="Inquiry-Based Commerce Mentor study interface"
+              onerror="this.remove()"
+            />
+          </div>
+          <h2>Inquiry-Based Commerce Mentor</h2>
+          <p>
+            A retrieval-augmented tutor that helps NCERT Class 11–12 students
+            explore Accountancy, Business Studies and Economics using course
+            materials.
+          </p>
+          <ul class="tags">
+            <li>Python</li>
+            <li>FastAPI</li>
+            <li>RAG</li>
+            <li>ChromaDB</li>
+            <li>Ollama</li>
+          </ul>
+          <p class="detail" id="d4" hidden>
+            The project ingests a 59-PDF commerce knowledge base into ChromaDB,
+            retrieves relevant evidence for answers, and supports multiple
+            learning frameworks, prompt chaining and guided reverse inquiry.
+            Designed to run locally with Ollama; OpenRouter is optional.
+          </p>
+          <div class="row">
+            <button
+              class="btn small primary"
+              type="button"
+              data-details="d4"
+              aria-expanded="false"
+            >
+              View details
+            </button>
+            <a
+              class="btn small"
+              href="https://github.com/CSC530-Monsoon2026/group-4-inquiry-based-commerce-mentor"
+              target="_blank"
+              rel="noopener"
+              data-ev="github_click"
+              data-location="project_card"
+              data-project="Inquiry-Based Commerce Mentor"
+              >GitHub (private)</a
+            >
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/Akkshat-tech"
+        target="_blank"
+        rel="noopener"
+        data-ev="github_click"
+        data-location="footer"
+        >GitHub</a
+      >
+      <p>This site uses Google Analytics to measure visits and clicks.</p>
+    </footer>
+  </body>
+</html>

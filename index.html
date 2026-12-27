@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != "dataLayer" ? "&l=" + l : "";
+      j.async = true;
+      j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, "script", "dataLayer", "GTM-XXXXXXX");
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home | Akkshat Shah</title>
+  <meta name="description"
+    content="Akkshat Shah, Computer Science student building backend, data and full-stack projects." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") || "dark";
+    } catch (e) { }
+  </script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0"
+      style="display: none; visibility: hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <header>
+    <a class="logo" href="index.html">Akkshat Shah</a>
+    <nav>
+      <a href="index.html" aria-current="page">Home</a><a href="experience.html">Experience</a><a
+        href="projects.html">Projects</a><a href="shop.html">Buy a project</a><a href="contact.html">Contact</a>
+    </nav>
+    <button id="theme" class="btn small" type="button">Light mode</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Computer Science · Ahmedabad University</p>
+        <h1>Akkshat <span>Shah.</span></h1>
+        <p class="lead">
+          I build practical software across systems, data and AI.
+        </p>
+        <p>
+          Computer Science undergraduate at Ahmedabad University with
+          experience across databases, algorithms, machine learning and
+          full-stack development.
+        </p>
+        <div class="row">
+          <a class="btn primary" href="projects.html">Explore projects</a>
+          <a class="btn" href="contact.html" data-ev="hire_me_click" data-location="home_hero">Get in touch</a>
+          <a class="btn" href="assets/Akkshat_Shah_Resume.pdf" download data-ev="resume_download"
+            data-location="home_hero">Download resume</a>
+        </div>
+        <div class="hero-facts" aria-label="Career highlights">
+          <div><strong>20+</strong><span>Featured projects</span></div>
+          <div><strong>1,000+</strong><span>Records analyzed</span></div>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="assets/photo.jpg" alt="Akkshat Shah" width="431" height="549" />
+      </figure>
+    </section>
+    <section class="panel astar">
+      <div>
+        <h2>Watch a search think</h2>
+        <p>
+          A* finds the shortest route around walls, the idea behind my
+          planetary rover project. Click the grid to add or remove walls.
+        </p>
+        <button class="btn" id="shuffle" type="button">New terrain</button>
+        <p id="stat" aria-live="polite"></p>
+      </div>
+      <canvas id="grid" width="600" height="360" aria-label="A star pathfinding animation"></canvas>
+    </section>
+    <section>
+      <p class="eyebrow">Tools I use</p>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Languages</h3>
+          <ul class="tags">
+            <li>Python</li>
+            <li>C++</li>
+            <li>JavaScript</li>
+            <li>SQL</li>
+            <li>PL/SQL</li>
+            <li>HTML</li>
+            <li>CSS</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Web and backend</h3>
+          <ul class="tags">
+            <li>React</li>
+            <li>Node.js</li>
+            <li>FastAPI</li>
+            <li>Flask</li>
+            <li>REST APIs</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Data and ML</h3>
+          <ul class="tags">
+            <li>PySpark</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>scikit-learn</li>
+            <li>PyTorch</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Analytics</h3>
+          <ul class="tags">
+            <li>Excel</li>
+            <li>Power BI</li>
+            <li>Tableau</li>
+            <li>Looker Studio</li>
+            <li>GA4</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Cloud and tools</h3>
+          <ul class="tags">
+            <li>AWS</li>
+            <li>OracleDB</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>VS Code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/Akkshat-tech" target="_blank" rel="noopener" data-ev="github_click"
+      data-location="footer">GitHub</a>
+    <p>This site uses Google Analytics to measure visits and clicks.</p>
+  </footer>
+</body>
+
+</html>
