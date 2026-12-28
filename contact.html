@@ -1,20 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-XXXXXXX");
-    </script>
-    <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Contact | Akkshat Shah</title>
@@ -31,19 +17,21 @@
           localStorage.getItem("theme") || "dark";
       } catch (e) {}
     </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-KB2FVR8J"
+    ></script>
     <script src="app.js" defer></script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <header>
       <a class="logo" href="index.html">Akkshat Shah</a>
       <nav>
@@ -80,13 +68,16 @@
               rows="5"
               required
               minlength="10"
-            ></textarea></label
-          ><div class="row">
+            ></textarea>
+          </label>
+          <div class="row">
             <button class="btn primary" type="submit">Send via email</button>
-            <button class="btn" id="send-sms" type="button">Send via text</button>
+            <button class="btn" id="send-sms" type="button">
+              Send via text
+            </button>
           </div>
           <p class="form-note">
-            Texting opens your SMS app with the message filled in. Press Send
+            Opens your SMS app with the message addressed to Akkshat. Press Send
             there to deliver it.
           </p>
           <p id="sent" role="status"></p>
@@ -94,24 +85,13 @@
         <div>
           <p class="eyebrow">Find me online</p>
           <div class="stack">
-            <button
-              class="btn"
-              type="button"
-              id="show-email"
-              data-ev="email_click"
-              data-location="contact"
-            >
-              Email
-            </button>
-            <a class="btn" href="tel:9594050441">Call 9594050441</a>
-            <a class="btn" href="sms:9594050441">Text 9594050441</a>
+            <button class="btn" type="button" id="show-email">Email</button>
+            <a class="btn" href="tel:9594050441">Call Akkshat</a>
             <a
               class="btn"
               href="https://www.linkedin.com/in/akkshatshah/"
               target="_blank"
               rel="noopener"
-              data-ev="linkedin_click"
-              data-location="contact"
               >LinkedIn</a
             >
             <a
@@ -119,8 +99,6 @@
               href="https://www.instagram.com/_akkshat.tt_/"
               target="_blank"
               rel="noopener"
-              data-ev="instagram_click"
-              data-location="contact"
               >Instagram</a
             >
           </div>
@@ -134,15 +112,9 @@
       </dialog>
     </main>
     <footer>
-      <a
-        href="https://github.com/Akkshat-tech"
-        target="_blank"
-        rel="noopener"
-        data-ev="github_click"
-        data-location="footer"
+      <a href="https://github.com/Akkshat-tech" target="_blank" rel="noopener"
         >GitHub</a
       >
-      <p>This site uses Google Analytics to measure visits and clicks.</p>
     </footer>
   </body>
 </html>

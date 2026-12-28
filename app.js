@@ -1,20 +1,7 @@
 // Optional: paste a form service URL (e.g. Formspree) to receive messages. Empty = opens the visitor's email app.
 const FORM_ENDPOINT = "";
-window.dataLayer = window.dataLayer || [];
 const $ = (s) => document.querySelector(s),
   $$ = (s) => document.querySelectorAll(s);
-const track = (event, data = {}) => dataLayer.push({ event, ...data });
-const shop = (event, items, extra = {}) => {
-  dataLayer.push({ ecommerce: null });
-  track(event, {
-    ecommerce: {
-      currency: "INR",
-      value: items.reduce((t, i) => t + i.price * i.quantity, 0),
-      items,
-      ...extra,
-    },
-  });
-};
 
 const revealTargets = document.querySelectorAll(
   "main > .page-heading, main > .hero, main > section, main > h1, main > .row, main > .notice, .cards > .card, .skills > div, .list > li, .split > *",
@@ -59,17 +46,9 @@ themeBtn.onclick = () => {
     localStorage.setItem("theme", root.dataset.theme);
   } catch (e) {}
   label();
-  track("theme_toggle", { theme: root.dataset.theme });
 };
 
-// Simple click events: one listener, so each click fires once
 document.addEventListener("click", (e) => {
-  const el = e.target.closest("[data-ev]");
-  if (el)
-    track(el.dataset.ev, {
-      button_location: el.dataset.location,
-      project_name: el.dataset.project,
-    });
   if (e.target.closest("[data-close]")) e.target.closest("dialog").close();
 });
 
@@ -88,7 +67,6 @@ $$("[data-filter]").forEach(
             f !== "All" &&
             !c.dataset.cat.split(" ").includes(f.replace(" ", "-"))),
       );
-      track("skill_filter_used", { skill: f });
     }),
 );
 $$("[data-details]").forEach(
@@ -98,10 +76,6 @@ $$("[data-details]").forEach(
       d.hidden = !d.hidden;
       b.setAttribute("aria-expanded", !d.hidden);
       b.textContent = d.hidden ? "View details" : "Hide details";
-      if (!d.hidden)
-        track("project_view", {
-          project_name: b.closest("[data-name]").dataset.name,
-        });
     }),
 );
 // Put each demo URL in data-demo="" in projects.html
@@ -112,7 +86,6 @@ $$("[data-demo]").forEach(
         b.textContent = "Demo coming soon";
         return;
       }
-      track("live_demo_click", { project_name: b.dataset.project });
       window.open(b.dataset.demo, "_blank", "noopener");
     }),
 );
@@ -166,15 +139,12 @@ if ($("#cart")) {
         box.querySelector(".desc").textContent =
           c.querySelector("p").textContent;
         box.querySelector(".price").textContent = "₹" + current.price;
-        shop("select_item", [current]);
         box.showModal();
-        shop("view_item", [current]);
       }),
   );
   $("#add").onclick = () => {
     const found = cart.find((i) => i.item_id === current.item_id);
     found ? found.quantity++ : cart.push({ ...current });
-    shop("add_to_cart", [current]);
     $("#done").textContent = "";
     $("#itembox").close();
     render();
@@ -182,20 +152,11 @@ if ($("#cart")) {
   $("#checkout").onclick = () => {
     $("#order").hidden = false;
     render();
-    shop(
-      "begin_checkout",
-      cart.map((i) => ({ ...i })),
-    );
   };
   $("#order").onsubmit = (e) => {
     e.preventDefault();
     if (!cart.length) return;
     const id = "AS-" + Date.now().toString(36).toUpperCase();
-    shop(
-      "purchase",
-      cart.map((i) => ({ ...i })),
-      { transaction_id: id },
-    );
     cart = [];
     e.target.reset();
     e.target.hidden = true;
@@ -214,14 +175,7 @@ if (emailButton) {
 
 const form = $("#contact");
 if (form) {
-  let started = false,
-    busy = false;
-  form.addEventListener("input", () => {
-    if (!started) {
-      started = true;
-      track("contact_form_start", { form_name: "contact" });
-    }
-  });
+  let busy = false;
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (busy) return;
@@ -256,9 +210,7 @@ if (form) {
         out.textContent =
           "Your email app should open. Press send there to finish.";
       }
-      track("generate_lead", { form_name: "contact" });
       form.reset();
-      started = false;
     } catch (x) {
       out.textContent = "Message not sent. Try again or use the Email button.";
     }
@@ -275,7 +227,6 @@ if (form) {
       ].join("\n");
     $("#sent").textContent =
       "Your SMS app should open. Press Send there to deliver the message.";
-    track("contact_sms_open", { form_name: "contact" });
     location.href = "sms:9594050441?body=" + encodeURIComponent(message);
   };
 }

@@ -1,20 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager -->
-    <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-XXXXXXX");
-    </script>
-    <!-- End Google Tag Manager -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Buy a project | Akkshat Shah</title>
@@ -34,19 +20,21 @@
           localStorage.getItem("theme") || "dark";
       } catch (e) {}
     </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-KB2FVR8J"
+    ></script>
     <script src="app.js" defer></script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <header>
       <a class="logo" href="index.html">Akkshat Shah</a>
       <nav>
@@ -198,15 +186,9 @@
       </dialog>
     </main>
     <footer>
-      <a
-        href="https://github.com/Akkshat-tech"
-        target="_blank"
-        rel="noopener"
-        data-ev="github_click"
-        data-location="footer"
+      <a href="https://github.com/Akkshat-tech" target="_blank" rel="noopener"
         >GitHub</a
       >
-      <p>This site uses Google Analytics to measure visits and clicks.</p>
     </footer>
   </body>
 </html>
