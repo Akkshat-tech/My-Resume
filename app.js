@@ -2,6 +2,17 @@
 const FORM_ENDPOINT = "";
 const $ = (s) => document.querySelector(s),
   $$ = (s) => document.querySelectorAll(s);
+const track = (event, data = {}) =>
+  dataLayer.push({
+    button_location: undefined,
+    project_name: undefined,
+    theme: undefined,
+    skill: undefined,
+    certificate_name: undefined,
+    form_name: undefined,
+    event,
+    ...data,
+  });
 
 const revealTargets = document.querySelectorAll(
   "main > .page-heading, main > .hero, main > section, main > h1, main > .row, main > .notice, .cards > .card, .skills > div, .list > li, .split > *",
@@ -37,14 +48,14 @@ if (
 const themeBtn = $("#theme"),
   root = document.documentElement;
 const label = () =>
-  (themeBtn.textContent =
-    root.dataset.theme === "light" ? "Dark mode" : "Light mode");
+(themeBtn.textContent =
+  root.dataset.theme === "light" ? "Dark mode" : "Light mode");
 label();
 themeBtn.onclick = () => {
   root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
   try {
     localStorage.setItem("theme", root.dataset.theme);
-  } catch (e) {}
+  } catch (e) { }
   label();
 };
 
@@ -55,39 +66,39 @@ document.addEventListener("click", (e) => {
 // Projects
 $$("[data-filter]").forEach(
   (b) =>
-    (b.onclick = () => {
-      if (b.getAttribute("aria-pressed") === "true") return;
-      const f = b.dataset.filter;
-      $$("[data-filter]").forEach((x) =>
-        x.setAttribute("aria-pressed", x === b),
-      );
-      $$("[data-cat]").forEach(
-        (c) =>
-          (c.hidden =
-            f !== "All" &&
-            !c.dataset.cat.split(" ").includes(f.replace(" ", "-"))),
-      );
-    }),
+  (b.onclick = () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    const f = b.dataset.filter;
+    $$("[data-filter]").forEach((x) =>
+      x.setAttribute("aria-pressed", x === b),
+    );
+    $$("[data-cat]").forEach(
+      (c) =>
+      (c.hidden =
+        f !== "All" &&
+        !c.dataset.cat.split(" ").includes(f.replace(" ", "-"))),
+    );
+  }),
 );
 $$("[data-details]").forEach(
   (b) =>
-    (b.onclick = () => {
-      const d = document.getElementById(b.dataset.details);
-      d.hidden = !d.hidden;
-      b.setAttribute("aria-expanded", !d.hidden);
-      b.textContent = d.hidden ? "View details" : "Hide details";
-    }),
+  (b.onclick = () => {
+    const d = document.getElementById(b.dataset.details);
+    d.hidden = !d.hidden;
+    b.setAttribute("aria-expanded", !d.hidden);
+    b.textContent = d.hidden ? "View details" : "Hide details";
+  }),
 );
 // Put each demo URL in data-demo="" in projects.html
 $$("[data-demo]").forEach(
   (b) =>
-    (b.onclick = () => {
-      if (!b.dataset.demo) {
-        b.textContent = "Demo coming soon";
-        return;
-      }
-      window.open(b.dataset.demo, "_blank", "noopener");
-    }),
+  (b.onclick = () => {
+    if (!b.dataset.demo) {
+      b.textContent = "Demo coming soon";
+      return;
+    }
+    window.open(b.dataset.demo, "_blank", "noopener");
+  }),
 );
 
 // Shop
@@ -96,11 +107,11 @@ if ($("#cart")) {
     current;
   try {
     cart = JSON.parse(sessionStorage.getItem("cart")) || [];
-  } catch (e) {}
+  } catch (e) { }
   const render = () => {
     try {
       sessionStorage.setItem("cart", JSON.stringify(cart));
-    } catch (e) {}
+    } catch (e) { }
     $("#lines").replaceChildren(
       ...cart.map((i, n) => {
         const li = document.createElement("li"),
@@ -125,22 +136,22 @@ if ($("#cart")) {
   };
   $$("[data-select]").forEach(
     (b) =>
-      (b.onclick = () => {
-        const c = b.closest(".item");
-        current = {
-          item_id: c.dataset.id,
-          item_name: c.dataset.name,
-          item_category: c.dataset.category || "template",
-          price: +c.dataset.price,
-          quantity: 1,
-        };
-        const box = $("#itembox");
-        box.querySelector("h2").textContent = current.item_name;
-        box.querySelector(".desc").textContent =
-          c.querySelector("p").textContent;
-        box.querySelector(".price").textContent = "₹" + current.price;
-        box.showModal();
-      }),
+    (b.onclick = () => {
+      const c = b.closest(".item");
+      current = {
+        item_id: c.dataset.id,
+        item_name: c.dataset.name,
+        item_category: c.dataset.category || "template",
+        price: +c.dataset.price,
+        quantity: 1,
+      };
+      const box = $("#itembox");
+      box.querySelector("h2").textContent = current.item_name;
+      box.querySelector(".desc").textContent =
+        c.querySelector("p").textContent;
+      box.querySelector(".price").textContent = "₹" + current.price;
+      box.showModal();
+    }),
   );
   $("#add").onclick = () => {
     const found = cart.find((i) => i.item_id === current.item_id);
@@ -198,8 +209,10 @@ if (form) {
           headers: { Accept: "application/json" },
         });
         if (!r.ok) throw new Error();
+        track("generate_lead", { form_name: "contact" });
         out.textContent = "Message sent. Thank you.";
       } else {
+        track("generate_lead", { form_name: "contact" });
         location.href =
           "mailto:akkshat.s4@gmail.com?subject=" +
           encodeURIComponent("Portfolio enquiry from " + d.get("name")) +
@@ -227,6 +240,7 @@ if (form) {
       ].join("\n");
     $("#sent").textContent =
       "Your SMS app should open. Press Send there to deliver the message.";
+    track("generate_lead", { form_name: "contact" });
     location.href = "sms:9594050441?body=" + encodeURIComponent(message);
   };
 }
@@ -310,3 +324,156 @@ if (cv) {
   $("#shuffle").onclick = terrain;
   terrain();
 }
+
+// Tracking
+(() => {
+  const get = (selector) => document.querySelector(selector);
+  const pushEcommerce = (event, items, extra = {}) => {
+    window.dataLayer.push({ ecommerce: null });
+    track(event, {
+      button_location: "shop",
+      project_name: items[0]?.item_name,
+      ecommerce: {
+        currency: "INR",
+        value: items.reduce(
+          (total, item) => total + item.price * item.quantity,
+          0,
+        ),
+        items,
+        ...extra,
+      },
+    });
+  };
+  const getCart = () => {
+    try {
+      const cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+      return Array.isArray(cart) ? cart : [];
+    } catch (e) {
+      return [];
+    }
+  };
+  const pageName =
+    location.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/, "") || "home";
+  const buttonLocation = (element) => {
+    if (element.closest("footer")) return "footer";
+    if (element.closest(".hero")) return "home_hero";
+    if (element.closest(".item")) return "shop";
+    if (element.closest(".cards")) return "project_card";
+    if (element.closest(".split")) return "contact";
+    return pageName;
+  };
+  const projectName = (element) =>
+    element.closest("[data-name]:not(.item)")?.dataset.name;
+  let current,
+    ordered = [];
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+      const hit = (selector) => target.closest(selector);
+      const links = [
+        ["github_click", 'a[href*="github.com"]'],
+        ["resume_download", 'a[download][href$="Akkshat_Shah_Resume.pdf"]'],
+        ["hire_me_click", '.hero a[href="contact.html"]'],
+        ["linkedin_click", 'a[href*="linkedin.com"]'],
+        ["instagram_click", 'a[href*="instagram.com"]'],
+        ["email_click", "#show-email"],
+        ["phone_click", 'a[href^="tel:"]'],
+      ];
+
+      links.forEach(([name, selector]) => {
+        const element = hit(selector);
+        if (element)
+          track(name, {
+            button_location: buttonLocation(element),
+            project_name: projectName(element),
+          });
+      });
+
+      let element;
+      if ((element = hit('a[href*="certificate"]'))) {
+        const name = element
+          .closest("li")
+          ?.querySelector("h3")
+          ?.textContent.trim();
+        if (name)
+          track("certificate_view", {
+            certificate_name: name,
+            button_location: buttonLocation(element),
+          });
+      }
+      if ((element = hit("#theme")))
+        track("theme_toggle", {
+          theme:
+            document.documentElement.dataset.theme === "light"
+              ? "dark"
+              : "light",
+          button_location: "header",
+        });
+      if (
+        (element = hit("[data-filter]")) &&
+        element.getAttribute("aria-pressed") !== "true"
+      )
+        track("skill_filter_used", {
+          skill: element.dataset.filter,
+          button_location: "project_filter",
+        });
+      if (
+        (element = hit("[data-details]")) &&
+        document.getElementById(element.dataset.details).hidden
+      )
+        track("project_view", {
+          project_name: projectName(element),
+          button_location: "project_card",
+        });
+      if ((element = hit("[data-demo]")) && element.dataset.demo)
+        track("live_demo_click", {
+          project_name: projectName(element),
+          button_location: "project_card",
+        });
+      if ((element = hit("[data-select]"))) {
+        const card = element.closest(".item");
+        current = {
+          item_id: card.dataset.id,
+          item_name: card.dataset.name,
+          item_category: card.dataset.category || "template",
+          price: +card.dataset.price,
+          quantity: 1,
+        };
+        pushEcommerce("select_item", [current]);
+        pushEcommerce("view_item", [current]);
+      }
+      if (hit("#add") && current) pushEcommerce("add_to_cart", [current]);
+      if (hit("#checkout")) pushEcommerce("begin_checkout", getCart());
+    },
+    true,
+  );
+
+  document.addEventListener(
+    "submit",
+    (event) => {
+      if (event.target.id === "order") ordered = getCart();
+    },
+    true,
+  );
+  document.addEventListener("submit", (event) => {
+    if (event.target.id !== "order" || !ordered.length) return;
+    const id = get("#done").textContent.match(/AS-[0-9A-Z]+/)?.[0];
+    if (id) pushEcommerce("purchase", ordered, { transaction_id: id });
+    ordered = [];
+  });
+
+  const contactForm = get("#contact");
+  if (contactForm)
+    contactForm.addEventListener(
+      "input",
+      () => track("contact_form_start", { form_name: "contact" }),
+      { once: true },
+    );
+  window.trackingReady = true;
+})();
